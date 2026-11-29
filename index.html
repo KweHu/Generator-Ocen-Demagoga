@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="styles.css">
+    <title>Kreator wizytówek</title>
+</head>
+<body>
+    <main>
+        <form id="cardForm">
+            <h1>Kreator wizytówki</h1>
+
+            <label for="photo">Zdjęcie</label>
+            <input type="file" id="photo" accept="image/*">
+
+            <label for="name">Imię i nazwisko</label>
+            <input type="text" id="name" placeholder="Grzegorz Brzęczyszczykiewicz">
+
+            <label for="position">Stanowisko</label>
+            <input type="text" id="position" placeholder="Poseł">
+
+            <label for="party">Partia</label>
+            <textarea id="party" placeholder="Polska Partia Przyjaciół Piwa"></textarea>
+
+            <label for="quote">Cytat</label>
+            <textarea id="quote" placeholder="Treść weryfikowanej wypowiedzi..."></textarea>
+
+            <label for="date">Miejsce i data nagrania</label>
+            <input type="text" id="date" placeholder="Pcim Dolny, 01.01.2026r.">
+
+            <label for="verdict">Ocena wypowiedzi</label>
+            <select id="verdict">
+                <option value="">            Wybierz ocenę   </option>
+                <option value="true">        Prawda          </option>
+                <option value="partial">     Częściowa prawda</option>
+                <option value="manipulation">Manipulacja     </option>
+                <option value="false">       Fałsz           </option>
+                <option value="unverifiable">Nieweryfikowalne</option>
+            </select>
+
+            <button type="button" onclick="downloadCard()">
+                Pobierz wizytówkę PNG
+            </button>
+        </form>
+
+        <section class="preview-section">
+
+            <h1>Podgląd wizytówki</h1>
+
+            <section class="preview" id="card">
+                <section class="card">
+
+                    <section class="person">
+
+                        <img id="previewPhoto" src="" alt="Zdjęcie osoby">
+
+                        <h2 id="previewName">
+                            Imię i nazwisko
+                        </h2>
+
+                        <p id="previewPosition">
+                            Stanowisko
+                        </p>
+
+                        <p id="previewParty">
+                            Partia
+                        </p>
+
+                    </section>
+
+                    <section class="statement">
+                        <p id="previewQuote">
+                            Tutaj pojawi się treść cytatu.
+                        </p>
+                        <p id="previewDate">
+                            Miejsce i data nagrania
+                        </p>
+                        <div id="previewVerdict">
+                            <span>Wybierz ocenę</span>
+                        </div>
+                    </section>
+
+                </section>
+
+            </section>
+            
+        </section>
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="main.js"></script>
+
+</body>
+</html>
